@@ -1,0 +1,23 @@
+[Unit]
+Description=NULL Annotator standalone NLP process
+After=network-online.target postgresql.service
+Wants=network-online.target
+Requires=postgresql.service
+
+[Service]
+Type=exec
+User=null-annotator
+Group=null-annotator
+WorkingDirectory=/opt/null-annotator
+EnvironmentFile=/etc/null-annotator.env
+Environment=PYTHONUNBUFFERED=1
+Environment=ANNOTATOR_LOCAL_FILES_ONLY=true
+Environment=ANNOTATOR_MODEL_CACHE=/var/cache/null-annotator/hf
+ExecStart=/opt/null-annotator/venv/bin/python main.py
+Restart=always
+RestartSec=2
+TimeoutStopSec=30
+KillSignal=SIGTERM
+
+[Install]
+WantedBy=multi-user.target
